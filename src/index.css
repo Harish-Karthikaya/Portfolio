@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #3b82f6;
+  --color-primary-dark: #2563eb;
+  --color-accent: #06b6d4;
+  --color-navy: #0f172a;
+  --color-navy-light: #1e293b;
+  --color-light: #f8fafc;
+  --color-soft: #e2e8f0;
+  --color-muted: #94a3b8;
+  
+  --font-outfit: "Outfit", sans-serif;
+  --font-inter: "Inter", sans-serif;
+}
+
+@layer base {
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply font-inter bg-light text-navy antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-outfit;
+  }
+}
+
+@layer utilities {
+  .gradient-text {
+    background: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .gradient-bg {
+    background: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%);
+  }
+  .glass {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+  .glass-dark {
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+}
+
+@layer components {
+  .section-container {
+    @apply max-w-6xl mx-auto px-6 py-24;
+  }
+  .card {
+    @apply bg-white rounded-2xl border border-slate-100 p-6 transition-all duration-300;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.03);
+  }
+  .card:hover {
+    box-shadow: 0 4px 16px rgba(59, 130, 246, 0.08), 0 8px 32px rgba(0,0,0,0.06);
+    transform: translateY(-2px);
+  }
+  .blue-line {
+    @apply w-10 h-1 rounded-full mb-6;
+    background: linear-gradient(90deg, #3b82f6, #06b6d4);
+  }
+  .btn-primary {
+    @apply text-white px-7 py-3.5 rounded-xl font-semibold transition-all duration-300 inline-flex items-center gap-2;
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    box-shadow: 0 4px 14px rgba(59, 130, 246, 0.3);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.45);
+    transform: translateY(-1px);
+  }
+  .btn-outline {
+    @apply border-2 border-primary text-primary px-7 py-3.5 rounded-xl font-semibold transition-all duration-300 inline-flex items-center gap-2;
+  }
+  .btn-outline:hover {
+    @apply bg-primary text-white;
+    box-shadow: 0 4px 14px rgba(59, 130, 246, 0.3);
+  }
+  .tag {
+    @apply text-xs font-medium px-3 py-1.5 rounded-lg bg-slate-50 text-slate-500 border border-slate-100;
+  }
+}
